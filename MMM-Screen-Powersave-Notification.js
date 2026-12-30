@@ -25,7 +25,8 @@ Module.register("MMM-Screen-Powersave-Notification", {
     hideInsteadShutoff: false,
     changeToProfile: null,
     hideAnimationSpeed: 500,
-    changeToProfileBeforeAction: null
+    changeToProfileBeforeAction: null,
+    resetForcedAt: null
   },
 
   getStyles: function () {

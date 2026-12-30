@@ -53,6 +53,7 @@ To display the module insert it in the config.js file. Here is an example:
 | hideAnimationSpeed              | The hiding and reappearing off the modules will be animated with this speed                                                                                                      | Integer | 500                                 |
 | changeToProfile                 | If the hiding is enabled and this string is set an change to the new profile is triggered. If the screensave mode is disabled a change to the previous profile will be initiated | String  | null                                |
 | changeToProfileBeforeAction     | Set a profile string to this variable if you like the module to change the screen to a specific profile (i.e. start page) before the "normal" action is triggerd                 | String  | null                               |
+| resetForcedAt | A time like "06:00". If the screen is still forced to be off at that time, user presence may turn it on again from then on. It protects against forgetting that the screen was switched off with a button. | String | null |
 
 ## Alternative commands
 

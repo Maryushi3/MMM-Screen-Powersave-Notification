@@ -155,6 +155,31 @@ module.exports = NodeHelper.create({
     }
   },
 
+  /**
+   * Forget guard: once a day at config.resetForcedAt ("HH:MM") a forced off is lifted.
+   * The screen stays dark, but the next sign of presence may turn it on again.
+   */
+  watchForcedOff: function () {
+    const self = this
+    const match = /^(\d{1,2}):(\d{2})$/.exec(self.config.resetForcedAt || '')
+    if (!match) return
+    let last = new Date()
+    self.forcedOffTimer = setInterval(function () {
+      const now = new Date()
+      const reset = new Date(now)
+      reset.setHours(Number(match[1]), Number(match[2]), 0, 0)
+      if (last < reset && reset <= now && self.forcedDown === true) {
+        self.forcedDown = false
+        Log.log(self.name + ': The screen was still forced to be off, presence may turn it on again!')
+      }
+      last = now
+    }, 20000)
+  },
+
+  stop: function () {
+    clearInterval(this.forcedOffTimer)
+  },
+
   toggleScreen: function (forced) {
     const self = this
     if (self.isScreenOn() === true) {
@@ -231,6 +256,7 @@ module.exports = NodeHelper.create({
     if (notification === 'CONFIG' && self.started === false) {
       self.config = payload
       self.clearAndSetScreenTimeout(true)
+      self.watchForcedOff()
       self.started = true
     } else if (notification === 'SCREEN_MODULES_HIDDEN'){
       this.hiddenModules = payload
