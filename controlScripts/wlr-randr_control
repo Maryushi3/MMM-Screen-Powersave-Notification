@@ -42,7 +42,8 @@ then
   $0 status $2
 elif [ "$1" == "status" ] || [ "$1" == "" ]
 then
-  if [ `wlr-randr | grep -A 4 -i $port | grep -i Enabled | grep -ic yes` -gt 0 ]
+  # Only the block of this output counts, however many lines the display describes itself with
+  if wlr-randr | awk -v port="$port" '/^[^ ]/ { mine = ($1 == port) } mine && /Enabled: yes/ { on = 1 } END { exit !on }'
   then
     echo "display_power=1"
   else
